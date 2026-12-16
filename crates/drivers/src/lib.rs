@@ -7,8 +7,8 @@
 //! 1. Pure: no I/O, no clock, no globals, no logging. Same bytes in, same result out.
 //! 2. Never panics on any input. Unknown, short, or out-of-range data returns `None`.
 //! 3. No `unsafe` (crate is `#![forbid(unsafe_code)]`).
-//! 4. Byte order and offsets cite the source (upstream test file or spec section) in a comment.
-//! 5. Unit tests use real captured bytes (upstream `test/*.test.js` fixtures where they
+//! 4. Byte order and offsets cite the source (spec section or the Battery Hub test file it came from) in a comment.
+//! 5. Unit tests use real captured bytes (Battery Hub `test/*.test.js` fixtures where they
 //!    exist), including at least one short/truncated report.
 //! 6. One cargo-fuzz target per parser.
 //! 7. I/O (open, write allow-listed query, read with timeout) lives in a separate wrapper,
