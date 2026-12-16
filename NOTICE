@@ -1,0 +1,8 @@
+VoltDeck is a personal educational project, built to learn Rust and
+cross-platform desktop development. It is provided as is, without
+support or warranty, and is not intended as a commercial product.
+
+VoltDeck reimplements in Rust device battery protocols documented by
+Battery Hub (https://github.com/battery-hub/battery-hub), MIT License,
+Copyright (c) Battery Hub contributors. VoltDeck is not affiliated with
+Battery Hub and uses none of its name, branding or artwork.
