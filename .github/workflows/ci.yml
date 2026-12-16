@@ -23,7 +23,7 @@ env:
 
 jobs:
   check:
-    # ponytail: add Swatinem/rust-cache (SHA-pinned, PR-only, never in release) if CI time > 15 min.
+    # No cache: add Swatinem/rust-cache (SHA-pinned, PR-only, never in release) if CI exceeds 15 min.
     name: check (${{ matrix.os }})
     timeout-minutes: 30
     strategy:
