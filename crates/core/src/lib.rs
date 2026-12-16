@@ -30,7 +30,7 @@ pub enum ChargeState {
     Unknown,
 }
 
-/// One decoded battery report. Timestamps and "asleep/off" (FR-6) are added by the
+/// One decoded battery report. Timestamps and "asleep/off" are added by the
 /// poller, not the parser: a parser only knows the bytes it was given.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Reading {
@@ -40,7 +40,7 @@ pub struct Reading {
     pub charge: ChargeState,
 }
 
-/// HID identity used to pick a driver (FR-1).
+/// HID identity used to pick a driver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct HidId {
     /// USB vendor id.
@@ -59,7 +59,7 @@ pub trait Driver: Send + Sync {
     fn name(&self) -> &'static str;
     /// Whether this driver handles the device with the given identity.
     fn matches(&self, id: &HidId) -> bool;
-    /// The only output reports the I/O layer may ever send for this driver (PRD §8.2).
+    /// The only output reports the I/O layer may ever send for this driver.
     /// `'static` data on purpose: a query cannot be built from runtime or device input.
     /// Empty = listen-only driver.
     fn battery_queries(&self) -> &'static [&'static [u8]];
